@@ -1,0 +1,174 @@
+<idea-plugin>
+    <!-- 插件唯一标识符 -->
+    <id>com.legon.chinese-translation</id>
+
+    <!-- 插件显示名称 -->
+    <name>Chinese Translation</name>
+
+    <!-- 插件版本号 -->
+    <version>0.0.1</version>
+
+    <!-- 插件供应商信息 -->
+    <vendor email="jlegon@126.com" url="https://github.com/lendragon/chinese-translation">legon</vendor>
+
+    <!-- 插件描述 -->
+    <description><![CDATA[
+        <h2>Chinese Translation for IntelliJ IDEA</h2>
+        <p>
+            Translates between Traditional Chinese and Simplified Chinese in IntelliJ IDEA,
+            with supports of Hong Kong and Taiwan phrases.
+        </p>
+        <h2>IntelliJ IDEA 中文简繁翻译插件</h2>
+        <p>
+            在 IntelliJ IDEA 中进行中文简繁转换，支持香港、台湾地区词汇。
+        </p>
+        <h3>Features / 功能特性:</h3>
+        <ul>
+            <li>Hong Kong to Simplified Chinese / 香港繁体转简体</li>
+            <li>Simplified Chinese to Hong Kong / 简体转香港繁体</li>
+            <li>Simplified Chinese to Traditional Chinese / 简体转繁体</li>
+            <li>Simplified Chinese to Taiwan / 简体转台湾繁体</li>
+            <li>Simplified Chinese to Taiwan with phrases / 简体转台湾繁体（含词汇）</li>
+            <li>Traditional Chinese to Hong Kong / 繁体转香港繁体</li>
+            <li>Traditional Chinese to Simplified Chinese / 繁体转简体</li>
+            <li>Traditional Chinese to Taiwan / 繁体转台湾繁体</li>
+            <li>Taiwan to Simplified Chinese / 台湾繁体转简体</li>
+            <li>Taiwan to Simplified Chinese with phrases / 台湾繁体转简体（含词汇）</li>
+        </ul>
+        <h3>Usage / 使用方法:</h3>
+        <p>
+            Select text in the editor, then use <b>Edit → Chinese Translation</b> menu,
+            or right-click and select from the context menu.
+            If no text is selected, the current line will be translated.
+        </p>
+        <p>
+            在编辑器中选中文本，使用 <b>Edit → Chinese Translation</b> 菜单，
+            或右键从上下文菜单中选择。若未选中文本，则翻译当前行。
+        </p>
+        <p>
+            Keyboard shortcuts are also available (e.g., Ctrl+Shift+T, T for Simplified to Traditional).
+        </p>
+        <p>
+            也可使用快捷键（例如：Ctrl+Shift+T, T 为简体转繁体）。
+        </p>
+    ]]></description>
+
+    <!-- 版本更新说明 -->
+    <change-notes><![CDATA[
+        <h3>Version 0.0.1</h3>
+        <ul>
+            <li>Initial release for IntelliJ IDEA / IntelliJ IDEA 首次发布</li>
+            <li>Support 10 types of Chinese translations / 支持 10 种中文转换类型</li>
+            <li>Menu integration: Edit menu and context menu / 菜单集成：Edit 菜单和右键菜单</li>
+            <li>Keyboard shortcuts support / 支持快捷键</li>
+        </ul>
+    ]]></change-notes>
+
+    <!-- 兼容的 IDEA 版本 -->
+<!--    <idea-version since-build="232"/>-->
+
+    <!-- 插件依赖 -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- 扩展点和 Action 定义 -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- 可以在这里添加扩展点配置 -->
+    </extensions>
+
+    <!-- Action 定义 -->
+    <actions>
+        <!-- Chinese Translation 菜单组 -->
+        <group id="ChineseTranslation.Group"
+               text="Chinese Translation"
+               description="Chinese translation tools"
+               popup="true">
+            <!-- 添加到 Edit 菜单 -->
+            <add-to-group group-id="EditMenu" anchor="after" relative-to-action="$Separator"/>
+            <!-- 添加到编辑器右键菜单最上面 -->
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+
+            <!-- 1. 香港繁体转简体 -->
+            <action id="ChineseTranslation.HongKongToSimplified"
+                    class="com.legon.chinesetranslation.actions.HongKongToSimplifiedAction"
+                    text="Hong Kong to Simplified Chinese"
+                    description="Translate Hong Kong Chinese to Simplified Chinese">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift T" second-keystroke="H"/>
+            </action>
+
+            <!-- 2. 简体转香港繁体 -->
+            <action id="ChineseTranslation.SimplifiedToHongKong"
+                    class="com.legon.chinesetranslation.actions.SimplifiedToHongKongAction"
+                    text="Simplified Chinese to Hong Kong"
+                    description="Translate Simplified Chinese to Hong Kong Chinese">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift T" second-keystroke="K"/>
+            </action>
+
+            <!-- 3. 简体转繁体 -->
+            <action id="ChineseTranslation.SimplifiedToTraditional"
+                    class="com.legon.chinesetranslation.actions.SimplifiedToTraditionalAction"
+                    text="Simplified Chinese to Traditional Chinese"
+                    description="Translate Simplified Chinese to Traditional Chinese">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift T" second-keystroke="T"/>
+            </action>
+
+            <!-- 4. 简体转台湾繁体 -->
+            <action id="ChineseTranslation.SimplifiedToTaiwan"
+                    class="com.legon.chinesetranslation.actions.SimplifiedToTaiwanAction"
+                    text="Simplified Chinese to Taiwan"
+                    description="Translate Simplified Chinese to Taiwan Chinese">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift T" second-keystroke="W"/>
+            </action>
+
+            <!-- 5. 简体转台湾繁体（含常用词汇） -->
+            <action id="ChineseTranslation.SimplifiedToTaiwanWithPhrases"
+                    class="com.legon.chinesetranslation.actions.SimplifiedToTaiwanWithPhrasesAction"
+                    text="Simplified Chinese to Taiwan with Phrases"
+                    description="Translate Simplified Chinese to Taiwan Chinese with phrases">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift T" second-keystroke="P"/>
+            </action>
+
+            <!-- 分隔符 -->
+            <separator/>
+
+            <!-- 6. 繁体转香港繁体 -->
+            <action id="ChineseTranslation.TraditionalToHongKong"
+                    class="com.legon.chinesetranslation.actions.TraditionalToHongKongAction"
+                    text="Traditional Chinese to Hong Kong"
+                    description="Translate Traditional Chinese to Hong Kong Chinese">
+            </action>
+
+            <!-- 7. 繁体转简体 -->
+            <action id="ChineseTranslation.TraditionalToSimplified"
+                    class="com.legon.chinesetranslation.actions.TraditionalToSimplifiedAction"
+                    text="Traditional Chinese to Simplified Chinese"
+                    description="Translate Traditional Chinese to Simplified Chinese">
+            </action>
+
+            <!-- 8. 繁体转台湾繁体 -->
+            <action id="ChineseTranslation.TraditionalToTaiwan"
+                    class="com.legon.chinesetranslation.actions.TraditionalToTaiwanAction"
+                    text="Traditional Chinese to Taiwan"
+                    description="Translate Traditional Chinese to Taiwan Chinese">
+            </action>
+
+            <!-- 分隔符 -->
+            <separator/>
+
+            <!-- 9. 台湾繁体转简体 -->
+            <action id="ChineseTranslation.TaiwanToSimplified"
+                    class="com.legon.chinesetranslation.actions.TaiwanToSimplifiedAction"
+                    text="Taiwan to Simplified Chinese"
+                    description="Translate Taiwan Chinese to Simplified Chinese">
+            </action>
+
+            <!-- 10. 台湾繁体转简体（含常用词汇） -->
+            <action id="ChineseTranslation.TaiwanToSimplifiedWithPhrases"
+                    class="com.legon.chinesetranslation.actions.TaiwanToSimplifiedWithPhrasesAction"
+                    text="Taiwan to Simplified Chinese with Phrases"
+                    description="Translate Taiwan Chinese to Simplified Chinese with phrases">
+            </action>
+
+        </group>
+    </actions>
+
+</idea-plugin>
